@@ -1,0 +1,302 @@
+\documentclass[11pt,oneside,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,microtype}
+\usepackage[letterpaper,textwidth=6.1in,textheight=9.1in,centering]{geometry}
+\usepackage[hidelinks,pdftitle={A quintic family of integer right triangles with equal area plus perimeter}]{hyperref}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Q}{\mathbb{Q}}
+\title[Right triangles with equal area plus perimeter]{A quintic family of integer right triangles\\ with equal area plus perimeter}
+\author{Zijun Meng}
+\date{27 December 2026}
+\subjclass[2020]{Primary 11D45, Secondary 11D09}
+\keywords{Pythagorean triples, inradius, area plus perimeter, polynomial identities}
+\begin{document}
+\begin{abstract}
+Let $B(X)$ count the integers up to $X$ that occur as the area plus
+perimeter of at least two distinct integer right triangles.
+We prove $B(X)\ge 3N$ whenever $27(4N+1)^5\le 4X$, improving the
+exponent in Jandhyala's lower bound from $1/10$ to $1/5$.
+Our construction has exactly two polynomial representations over
+the rationals with positive leading coefficients, up to exchanging
+the legs. A third representation with a specified inradius occurs
+at exactly eight admissible parameters. We give Lean proofs of the
+counting bound and both classifications.
+\end{abstract}
+\maketitle
+
+\section{The counting problem}
+
+The triangles $(24,70,74)$ and $(36,48,60)$ have areas $840$ and $864$.
+Their perimeters are $168$ and $144$, so both sums equal $1008$.
+How frequently does this happen?
+
+For a positive integer $A$, let $R(A)$ count triples of positive integers
+$(a,b,c)$ satisfying
+\[
+  a^2+b^2=c^2,\qquad \tfrac12 ab+a+b+c=A,
+\]
+where we identify $(a,b,c)$ with $(b,a,c)$. Write
+$B(X)=\#\{1\le A\le X:R(A)\ge2\}$. Each shared value contributes
+one to $B(X)$, regardless of its multiplicity.
+Jandhyala \cite[Theorems 1 and 2]{j} proved that almost every attained
+value is represented once and that
+$B(X)\ge (X/7776)^{1/10}-2$. His lower bound uses two triangles whose
+common value is a polynomial of degree ten. We give a quintic identity.
+
+\begin{theorem}\label{thm:main}
+For each integer $h\ge3$ with $h\not\equiv2\pmod4$, the value
+\begin{equation}\label{eq:A}
+ A(h)=\frac34(h-1)h(h+1)(3h-1)(3h-2)
+\end{equation}
+has $R(A(h))\ge2$. For all nonnegative integers $N,X$,
+\[
+ 27(4N+1)^5\le 4X \quad\Longrightarrow\quad B(X)\ge3N.
+\]
+In particular, $B(X)\ge \frac34(4X/27)^{1/5}-O(1)$.
+\end{theorem}
+
+The two triangles need not exhaust the representations. For instance,
+$A(5)=16380$ comes from $(72,429,435)$ and $(140,225,265)$ in our
+construction and also from $(39,760,761)$.
+Jandhyala \cite[\S7]{j} asks whether $R(A)=2$ infinitely often and whether
+an algebraic family gives infinitely many triple representations.
+Both questions remain open. For our quintic we rule out a third
+polynomial family in $h$ and determine exactly when a particular choice
+of a third inradius works.
+
+We call $h$ \emph{admissible} if $h$ is an integer, $h\ge3$ and
+$h\not\equiv2\pmod4$. Among the 510 admissible parameters with
+$A(h)\le10^{15}$, the census in \cite{data} gives 496 double and 14
+triple representations. Section~\ref{sec:census} compares these data with
+our formula for a third inradius.
+
+\newpage
+\section{Two factorizations}\label{sec:two}
+
+For a right triangle put $r=(a+b-c)/2$, $x=c-b$ and $y=c-a$.
+Here $r$ is the inradius and $x,y$ are positive. In the integer case
+$r$ is integral since $a+b\equiv a^2+b^2=c^2\equiv c\pmod2$.
+Following the factorization used in \cite[\S7]{j}, we have
+\begin{equation}\label{eq:xy}
+ xy=2r^2,\qquad (a,b,c)=(2r+x,\,2r+y,\,2r+x+y).
+\end{equation}
+Indeed, substituting the displayed sides into $a^2+b^2-c^2$ gives
+$4r^2-2xy$. The semiperimeter $s$ is $3r+x+y$ and the area is $rs$.
+Thus the value is
+\begin{equation}\label{eq:sum}
+ A=(r+2)(3r+x+y).
+\end{equation}
+Conversely, any positive integer solution of \eqref{eq:xy} gives a right
+triangle. For fixed $A$ and $r$, the product $xy$ and sum $x+y$ are fixed,
+so there is at most one triangle up to exchange of the legs.
+
+This gives a finite test for $R(A)$. For each divisor $d>2$ of $A$, set
+$r=d-2$ and $s=A/d$. Count $d$ if $s-3r>0$ and $(s-3r)^2-8r^2$ is a
+nonnegative square. The square root has the same parity as $s-3r$, so these
+conditions are equivalent to the quadratic with root sum $s-3r$ and root
+product $2r^2$ having positive integer roots.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+One way to make $xy=2r^2$ hold is to put $r=xw$ and $y=2xw^2$.
+Then $s=x(1+w)(1+2w)$. Taking both $x$ and $w$ linear makes $s$
+cubic and $r+2$ quadratic. The two choices
+\[
+  (x,w)=\left(h+1,\frac{3h-4}{2}\right)
+    \quad\text{and}\quad
+  (x,w)=\left(8h,\frac{3h-5}{8}\right)
+\]
+distribute the five factors of \eqref{eq:A} differently. They give
+\begin{equation}\label{eq:table}
+\renewcommand{\arraystretch}{1.42}
+\begin{array}{c|ccc}
+ i & r_i & x_i & y_i\\ \hline
+ 1 & (h+1)(3h-4)/2 & h+1 & (h+1)(3h-4)^2/2\\
+ 2 & h(3h-5) & 8h & h(3h-5)^2/4
+\end{array}
+\end{equation}
+and hence
+\[
+\begin{aligned}
+ r_1+2&=h(3h-1)/2,       &s_1&=3(h-1)(h+1)(3h-2)/2,\\
+ r_2+2&=(h-1)(3h-2),     &s_2&=3h(h+1)(3h-1)/4.
+\end{aligned}
+\]
+Both products are $A(h)$. All entries in \eqref{eq:table} are positive.
+In the first row either $h+1$ or $3h-4$ is even. In the second row
+$3h-5$ is even for odd $h$, and $4\mid h$ for admissible even $h$.
+The inradii differ since $2(r_2-r_1)=3h(h-3)+4$.
+
+The five factors of $A(h)$ are positive and strictly increasing for $h\ge3$.
+Also $(h-1)(h+1)<h^2$ and $(3h-1)(3h-2)<9h^2$, so $4A(h)<27h^5$.
+For $0\le j<N$ take $h=4j+3,4j+4,4j+5$. These $3N$ parameters are at most
+$4N+1$ and give distinct values at most $X$ under the stated hypothesis.
+The final estimate follows by taking $N=\lfloor ((4X/27)^{1/5}-1)/4\rfloor$
+for $X$ sufficiently large.
+\end{proof}
+
+\subsection*{Comparison with the earlier construction}
+Even varying the seed triangle in \cite[Proposition 1]{j} gives at most
+$O(X^{1/10}\log X)$ outputs up to $X$. Indeed, a seed of area $D\ge6$
+and semiperimeter $C$ gives
+\[
+ (D+C)(D-1)(D-2)\big((D+C)(D-3)+2\big)\gg D^5 .
+\]
+Thus $D\ll X^{1/5}$. Since $C\le D$, the seed has area plus perimeter
+at most $3D$. By \cite[Theorem 1]{j}, the number of triangles with
+area plus perimeter at most $Y$ is $O(\sqrt Y\log Y)$. Taking
+$Y$ a sufficiently large constant times $X^{1/5}$ gives the assertion.
+
+\newpage
+\section{Polynomial representations of the quintic}
+
+Set $z=3h$ and $F(z)=(z+3)z(z-1)(z-2)(z-3)=36A(z/3)$.
+We call $(r,x,y)\in\Q[z]^3$ a polynomial representation if the three
+leading coefficients are positive and
+\begin{equation}\label{eq:pol}
+ xy=2r^2,\qquad F=36(r+2)(3r+x+y).
+\end{equation}
+These conditions also capture polynomial side lengths that give triangles
+at infinitely many positive integers $h$. Indeed, the equations hold
+identically if they hold at infinitely many points, and the inradius and
+the two differences $c-b,c-a$ are positive along that unbounded set.
+
+\begin{theorem}\label{thm:rigid}
+Up to interchanging $x$ and $y$, all polynomial representations of $F$
+are the two rows of \eqref{eq:table} with $h=z/3$.
+\end{theorem}
+
+\begin{proof}
+Order the factors so that $\deg x\le\deg y$, and put $e=\deg x$ and
+$f=\deg r$. Then $0\le e\le f$ by $xy=2r^2$. Multiplying the second
+equation in \eqref{eq:pol} by $x$ gives
+\[
+ xF=36(r+2)(r+x)(2r+x).
+\]
+Each factor on the right has degree $f$ because the leading coefficients
+are positive. Thus $5+e=3f$, forcing $f=2$, $e=1$ and $\deg y=3$.
+
+Write $x=m(z-a)$ with $m>0$. Since $r(a)=0$, write
+$r=p(z-a)(z-d)$ with $p>0$. Now $w=r/x=p(z-d)/m$ is linear. Put
+\[
+ b=d-\frac{m}{2p},\qquad c=d-\frac{m}{p},\qquad K=\frac{72p^3}{m}.
+\]
+The roots of $1+2w$ and $1+w$ are $b$ and $c$, respectively, and $d=2b-c$.
+Using $3r+x+y=x(1+w)(1+2w)$ gives
+\begin{equation}\label{eq:fact}
+ F(z)=K(z-a)(z-b)(z-c)\big((z-a)(z-2b+c)+2/p\big).
+\end{equation}
+The leading coefficient of $F$ is $1$ and its coefficient of $z^4$ is
+$-3$. Comparing these with \eqref{eq:fact} and using the definitions gives
+\[
+ K=1,\qquad 2a+3b=3,\qquad b-c=\frac{m}{2p}=36p^2.
+\]
+Here $a,b,c$ are distinct elements of $\{-3,0,1,2,3\}$.
+The linear relation leaves $(a,b)=(-3,3)$ or $(0,1)$.
+
+For $(a,b)=(-3,3)$, we have $c\in\{0,1,2\}$.
+Since $3-c=(6p)^2$ is a rational square, $c=2$ and $p=1/6$.
+For $(a,b)=(0,1)$, the condition $c<b$ gives $c=-3$ and $p=1/3$.
+Recovering $d=2b-c$, $m=72p^3$ and $y=2xw^2$ yields precisely
+\eqref{eq:table}. The preceding construction verifies both identities.
+\end{proof}
+
+\section{A third inradius}
+
+The two largest linear factors of \eqref{eq:A} occur in different
+expressions for $r_i+2$. Pairing them instead gives
+\begin{equation}\label{eq:third}
+ r+2=(3h-1)(3h-2),\qquad r=9h(h-1),\qquad s=\tfrac34 h(h-1)(h+1).
+\end{equation}
+This $r$ exceeds $r_2$ since $r-r_2=2h(3h-2)$.
+
+\begin{proposition}\label{prop:eight}
+For an admissible $h$, a triangle with value $A(h)$ and the inradius
+in \eqref{eq:third} exists if and only if
+\[
+ h\in\{69,71,76,79,89,111,181,324\}.
+\]
+In each case $R(A(h))\ge3$.
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:third}, $s/r=(h+1)/12$. Hence
+\[
+ \frac{12(x+y)}r=h-35,\qquad
+ \left(\frac{12(y-x)}r\right)^2=(h-35)^2-1152.
+\]
+A rational number whose square is integral is an integer. Order $x\le y$,
+put $k=h-35$ and $v=12(y-x)/r$, and factor
+$(k-v)(k+v)=1152$. Both factors are positive and have the same parity,
+so both are even. Writing $k-v=2u$ gives
+\[
+ u\mid288,\qquad 1\le u\le\sqrt{288},\qquad h=35+u+288/u.
+\]
+The possible $u$ are $1,2,3,4,6,8,9,12,16$. The choice $u=3$ gives
+$h=134$, which is inadmissible. For each remaining $u$, the numbers
+$x=ru/12$ and $y=24r/u$ are integers by substitution. They satisfy
+$xy=2r^2$ and $3r+x+y=s$. The three distinct inradii give three triangles.
+\end{proof}
+
+\section{Comparison with the census}\label{sec:census}
+
+Jandhyala's census \cite{data} lists 98 values with three representations
+up to $10^{15}$ and reports none with four. In our family the cutoff lies
+between the consecutive admissible parameters $681$ and $683$. Matching
+the 510 values of \eqref{eq:A} to the census gives the following 14
+matches. Each pair lists $h$ and the inradius of the triangle outside
+\eqref{eq:table}.
+\[
+\renewcommand{\arraystretch}{1.14}
+\begin{array}{r@{\quad}r@{\qquad}r@{\quad}r@{\qquad\qquad}r@{\quad}r}
+\multicolumn{4}{c}{\text{Inradius }9h(h-1)} &
+\multicolumn{2}{c}{\text{Other inradii}}\\
+\cline{1-4}\cline{5-6}
+h&r &h&r &h&r\\ \hline
+69&42\,228 &89 &70\,488   &5   &19\\
+71&44\,730 &111&109\,890  &27  &2\,842\\
+76&51\,300 &181&293\,220  &104 &95\,788\\
+79&55\,458 &324&941\,868  &128 &145\,540\\
+&&&&283&1\,326\,136\\
+&&&&657&11\,792\,418
+\end{array}
+\]
+All eight examples of Proposition~\ref{prop:eight} thus occur in the
+earlier data. The new assertion is that these eight exhaust \eqref{eq:third}.
+The other six values have a different third inradius.
+
+We independently checked all 510 values using the divisor test in
+Section~\ref{sec:two}. It gave the same 14 triples and 496 doubles.
+
+\section*{Formal verification and AI use}
+\small
+The file \texttt{TriangleSums.lean} uses Lean 4.34.1 and Mathlib.
+With $n=h-3$, the theorems \texttt{pair} and \texttt{many} prove the
+construction and the finite counting inequality. The theorem
+\texttt{classification} verifies Theorem~\ref{thm:rigid} in both directions,
+using finite differences for the two highest coefficients and evaluation
+at $z=4$ to check the remaining root choices.
+The theorems \texttt{third\_radius} and \texttt{three} prove
+Proposition~\ref{prop:eight}. These results depend only on the standard axioms
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The comparisons with \cite[Proposition 1]{j} and the census are separate
+from the Lean proofs.
+
+GPT-6.3 Astra is used to assist in this project, including selecting this question, developing the argument,
+searching for the cuts, writing the verification code and drafting the text.
+
+\begin{thebibliography}{2}
+\raggedright
+\bibitem{j}
+V. Jandhyala, \emph{Right triangles with a given area plus perimeter},
+\href{https://hexagonmath.org/2612.07216v1}{Hexagon 2612.07216v1}
+(24 December 2026).
+
+\bibitem{data}
+V. Jandhyala, \emph{Right triangles with a given area plus perimeter},
+\href{https://github.com/jvvk/mathematics/tree/right-triangle-area-plus-perimeter-v1/right-triangle-area-plus-perimeter}{programs and census data},
+\href{https://doi.org/10.5281/zenodo.25601277}{doi:10.5281/zenodo.25601277}
+(2026).
+\end{thebibliography}
+\end{document}
